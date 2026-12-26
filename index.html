@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fbfaf7">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Fil tendu">
+  <title>Fil tendu</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icone-180.png">
+  <link rel="icon" href="icone-180.png">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <p id="alerte" class="alerte" role="alert" hidden></p>
+
+  <main id="ecran-chargement">
+    <p id="chargement">Chargement…</p>
+    <button id="recharger" type="button" hidden>Réessayer</button>
+  </main>
+
+  <main id="ecran-reponse" hidden>
+    <h1 id="titre-reponse"></h1>
+    <canvas id="dessin-reponse" class="apercu" role="img" aria-label="Ton dessin"></canvas>
+    <form id="form-reponse" autocomplete="off">
+      <label for="reponse">Ta réponse à l'énigme</label>
+      <input id="reponse" type="text" autocapitalize="off" autocorrect="off" autocomplete="off"
+             spellcheck="false" enterkeyhint="go">
+      <button type="submit">Débloquer</button>
+      <p id="message-reponse" class="message" aria-live="polite"></p>
+    </form>
+    <details id="recuperation">
+      <summary>Récupérer mon dessin</summary>
+      <p>Nouveau téléphone ou dessin disparu ? Donne le numéro du dernier jour que tu as fini et sa réponse.</p>
+      <form id="form-recuperation" autocomplete="off">
+        <label for="jour-recup">Numéro du jour</label>
+        <input id="jour-recup" type="text" inputmode="numeric" autocomplete="off">
+        <label for="reponse-recup">Réponse de ce jour</label>
+        <input id="reponse-recup" type="text" autocapitalize="off" autocorrect="off" autocomplete="off"
+               spellcheck="false" enterkeyhint="go">
+        <button type="submit">Récupérer</button>
+        <p id="message-recuperation" class="message" aria-live="polite"></p>
+      </form>
+    </details>
+  </main>
+
+  <main id="ecran-trace" hidden>
+    <h1 id="titre-trace" aria-live="polite"></h1>
+    <p id="consigne"></p>
+    <canvas id="dessin-trace" role="img" aria-label="Cercle de clous : glisse le doigt d'un clou à l'autre"></canvas>
+    <p id="aide-trace" class="message" aria-live="polite"></p>
+  </main>
+
+  <main id="ecran-termine" hidden>
+    <h1 id="titre-termine"></h1>
+    <canvas id="dessin-termine" class="apercu" role="img" aria-label="Ton dessin"></canvas>
+    <p class="grand">À demain !</p>
+    <button id="suivant" type="button" class="secondaire">J'ai déjà la réponse suivante</button>
+  </main>
+
+  <main id="ecran-fin" hidden>
+    <h1>Ton dessin est terminé</h1>
+    <canvas id="dessin-fin" class="apercu" role="img" aria-label="Ton dessin terminé"></canvas>
+    <p id="date-fin" class="grand" hidden></p>
+    <p id="phrase" class="grand"></p>
+  </main>
+
+  <canvas id="loupe" aria-hidden="true" hidden></canvas>
+</body>
+</html>
